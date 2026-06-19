@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>1xbet · 信息导航卡片</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #f0f6f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.2rem 1rem 3rem;
+        }
+        .page {
+            max-width: 1100px;
+            width: 100%;
+        }
+        /* 主视觉 — 简洁网格感 */
+        .hero {
+            background: linear-gradient(145deg, #1e3c4d 0%, #0f2a38 100%);
+            border-radius: 32px;
+            padding: 2.4rem 2rem 2.8rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 40, 50, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0,210,200,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #e6f2f0;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .hero-text h1 span {
+            color: #3cdbd3;
+            font-weight: 600;
+        }
+        .hero-text p {
+            color: #b8d4d0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 400px;
+        }
+        .hero-visual {
+            background: rgba(255,255,255,0.04);
+            border-radius: 28px;
+            padding: 1.5rem 1.2rem;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(60,219,211,0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .stat-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+        .stat-item {
+            background: rgba(255,255,255,0.06);
+            padding: 0.8rem 0.6rem;
+            border-radius: 18px;
+            flex: 1;
+            text-align: center;
+        }
+        .stat-item .num {
+            color: #b3f0e8;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+        .stat-item .label {
+            color: #7ea9a4;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        .badge-grid span {
+            background: rgba(45, 190, 185, 0.12);
+            color: #b0e3de;
+            padding: 0.4rem 0.3rem;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            text-align: center;
+            border: 1px solid rgba(60,219,211,0.15);
+        }
+        /* 卡片网格区 */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 550;
+            color: #0d2b34;
+            margin: 2.5rem 0 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section-title small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #56807a;
+            background: #d7e6e2;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.6rem 1.3rem;
+            box-shadow: 0 4px 16px rgba(0, 30, 40, 0.04);
+            transition: all 0.2s ease;
+            border: 1px solid #e0edeb;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .card:hover {
+            border-color: #3cdbd3;
+            box-shadow: 0 12px 28px -8px rgba(0, 180, 170, 0.12);
+        }
+        .card-icon {
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+        .card h3 {
+            font-weight: 550;
+            font-size: 1.25rem;
+            color: #13333e;
+            letter-spacing: -0.3px;
+        }
+        .card p {
+            color: #3a5c62;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .card .tag {
+            margin-top: 0.6rem;
+            display: inline-block;
+            background: #dff0ed;
+            color: #0b4a4a;
+            font-size: 0.7rem;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            align-self: flex-start;
+        }
+        /* 自然链接段落 */
+        .link-paragraph {
+            background: #d9ece6;
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0 2.5rem;
+            color: #06323b;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            border: 1px solid #9acfc6;
+        }
+        .link-paragraph a {
+            color: #005a5a;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: #3cdbd3;
+            transition: 0.2s;
+        }
+        .link-paragraph a:hover {
+            background: #3cdbd3;
+            color: #03232b;
+            text-decoration: none;
+            border-radius: 4px;
+            padding: 0 4px;
+        }
+        .faq-mini {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem 1.8rem 1.8rem;
+            border: 1px solid #d3e3df;
+            margin-top: 1.2rem;
+        }
+        .faq-mini summary {
+            font-weight: 530;
+            padding: 0.6rem 0;
+            cursor: pointer;
+            color: #0b3c42;
+            border-bottom: 1px dashed #c2d9d3;
+        }
+        .faq-mini details {
+            margin-bottom: 0.4rem;
+        }
+        .faq-mini details p {
+            margin: 0.6rem 0 1rem 0.2rem;
+            color: #2f5c60;
+            font-size: 0.95rem;
+            padding-left: 0.6rem;
+            border-left: 3px solid #3cdbd3;
+        }
+        .footnote {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #58817b;
+            border-top: 1px solid #cde0da;
+            padding-top: 2rem;
+        }
+        /* 响应式 */
+        @media (max-width: 720px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 1.8rem 1.2rem 2rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-row {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .stat-item {
+                min-width: 70px;
+            }
+            .link-paragraph {
+                padding: 1.4rem 1.2rem;
+            }
+        }
+        @media (max-width: 440px) {
+            .hero-text h1 {
+                font-size: 1.6rem;
+            }
+            .badge-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 主视觉 -->
+        <div class="hero">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1><span>信息</span> · 对照 · 延伸</h1>
+                    <p>一份围绕平台的轻量知识卡片，用于日常查询、功能比对与场景理解。</p>
+                </div>
+                <div class="hero-visual">
+                    <div class="stat-row">
+                        <div class="stat-item"><span class="num">3</span><div class="label">核心模块</div></div>
+                        <div class="stat-item"><span class="num">6+</span><div class="label">常见场景</div></div>
+                        <div class="stat-item"><span class="num">2</span><div class="label">人群分类</div></div>
+                    </div>
+                    <div class="badge-grid">
+                        <span>体育</span><span>娱乐</span><span>资讯</span><span>数据</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 用途卡片 · 日常查询与延伸 -->
+        <div class="section-title">
+            🧩 用途卡片 <small>日常查询 · 对照参考</small>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3>快速查询</h3>
+                <p>赛事、赔率、规则条目——适合需要即时对照信息的使用者。卡片化展示，一目了然。</p>
+                <span class="tag">对照参考</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧭</div>
+                <h3>延伸阅读</h3>
+                <p>从一项数据延伸到背景说明、常见术语或玩法对比，帮助建立更全面的理解。</p>
+                <span class="tag">知识拓展</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>分类索引</h3>
+                <p>按运动、娱乐、资讯等维度归纳，方便在不同需求下快速定位对应内容。</p>
+                <span class="tag">结构梳理</span>
+            </div>
+        </div>
+
+        <!-- 适合人群 -->
+        <div class="section-title">
+            👥 适合人群 <small>关注信息密度与实用性</small>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">🔍</div>
+                <h3>日常信息浏览者</h3>
+                <p>偏好结构化信息，愿意花时间阅读对比，而非碎片化刷新。有明确查询对象。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>轻度研究者</h3>
+                <p>对玩法、术语、平台功能感兴趣，希望系统了解而非浅尝辄止。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚖️</div>
+                <h3>理性对比用户</h3>
+                <p>同时参考多个来源，重视信息准确性与透明度，不依赖单一推荐。</p>
+            </div>
+        </div>
+
+        <!-- 自然链接段落 (包含严格文本 a 标签) -->
+        <div class="link-paragraph">
+            <p>在日常信息查询中，不少人习惯将多个平台并列对照。以 <a href="https://zhs-1xbet.com">1xbet</a> 为例，其结构化的运动项目与娱乐分类经常被用作比较基准。延伸阅读时，可以通过官方页面进一步核对规则细节或更新内容。保持信息来源的多样性能让判断更客观。</p>
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="faq-mini">
+            <div class="section-title" style="margin:0 0 0.6rem 0; font-size:1.2rem">❓ 常见要点 · 快速摘要</div>
+            <details>
+                <summary>这个页面主要提供什么信息？</summary>
+                <p>围绕平台的功能维度、适用人群和查询场景进行卡片式梳理，适合内容对照与理解。</p>
+            </details>
+            <details>
+                <summary>如何获得更完整的规则说明？</summary>
+                <p>建议直接浏览对应版块的帮助中心或条款页面，卡片只呈现概要特征。</p>
+            </details>
+            <details>
+                <summary>为什么强调“信息型”视角？</summary>
+                <p>避免引导或营销语气，侧重于客观罗列与知识衔接，让读者自行判断。</p>
+            </details>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footnote">
+            信息卡片 · 日常参考 · 内容持续迭代
+        </div>
+    </div>
+</body>
+</html>

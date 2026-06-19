@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chloads.github.io/zhs-1xbet-com-2/sitemap.xml
